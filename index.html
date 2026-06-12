@@ -3,31 +3,46 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="扣子编程，你的 AI 开发伙伴已就位" />
-    <title>扣子编程 - AI 开发伙伴</title>
+    <meta name="description" content="深空水晶花园 - Three.js 3D 互动体验" />
+    <title>深空水晶花园</title>
     <link rel="stylesheet" href="/styles/main.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
   </head>
   <body>
-    <div id="app">
-      <main class="main-wrapper">
-        <div class="content-container">
-          <img
-            src="https://lf-coze-web-cdn.coze.cn/obj/eden-cn/lm-lgvj/ljhwZthlaukjlkulzlp/coze-coding/icon/coze-coding.gif"
-            alt="扣子编程 Logo"
-            class="logo-image"
-          />
-          <div>
-            <div class="text-container">
-              <h1 class="heading">
-                应用开发中
-              </h1>
-              <p class="description">
-                请稍后，页面即将呈现
-              </p>
-            </div>
-          </div>
-        </div>
-      </main>
+    <canvas id="scene"></canvas>
+
+    <div id="overlay">
+      <h1 class="title">深空水晶花园</h1>
+      <p class="subtitle">移动鼠标探索 · 点击晶体交互</p>
     </div>
+
+    <div id="info-panel">
+      <div class="info-row">
+        <span class="label">晶体数量</span>
+        <span class="value" id="crystal-count">0</span>
+      </div>
+      <div class="info-row">
+        <span class="label">星尘粒子</span>
+        <span class="value" id="particle-count">0</span>
+      </div>
+      <div class="info-row">
+        <span class="label">帧率</span>
+        <span class="value" id="fps-display">0</span>
+      </div>
+    </div>
+
+    <div id="controls">
+      <button id="btn-reset" title="重置视角">⟳</button>
+      <button id="btn-pause" title="暂停/继续">⏸</button>
+    </div>
+
+    <script type="module" src="/js/main.js"></script>
   </body>
 </html>

@@ -1,7 +1,5 @@
-/* ABOUTME: Main stylesheet for native-static template */
-/* ABOUTME: Provides layout, typography, and theme styles without external dependencies */
+/* 深空水晶花园 - 主样式 */
 
-/* Reset and base styles */
 * {
   margin: 0;
   padding: 0;
@@ -9,128 +7,161 @@
 }
 
 :root {
-  /* Light theme colors */
-  --background: #ffffff;
-  --foreground: #171717;
-  --muted-foreground: #71717a;
-
-  /* Spacing */
-  --spacing-2: 0.5rem;
-  --spacing-4: 1rem;
-  --spacing-16: 4rem;
-  --spacing-32: 8rem;
-
-  /* Typography */
-  --font-size-base: 1rem;
-  --font-size-sm: 0.875rem;
-  --line-height-tight: 1.25;
-  --line-height-relaxed: 2;
-  --letter-spacing-tight: -0.025em;
-
-  /* Transitions */
-  --transition-duration: 300ms;
+  --bg: #030014;
+  --text-primary: rgba(255, 255, 255, 0.85);
+  --text-secondary: rgba(255, 255, 255, 0.5);
+  --ice-blue: #00d4ff;
+  --violet: #8b5cf6;
+  --rose: #f472b6;
+  --glass-bg: rgba(3, 0, 20, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.08);
 }
 
-/* Dark theme */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-    --muted-foreground: #a1a1aa;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  margin: 0;
-  padding: 0;
-}
-
-/* App container */
-#app {
-  display: flex;
-  height: 100%;
-  min-height: 100vh;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-/* Main content wrapper */
-.main-wrapper {
-  display: flex;
+html, body {
   width: 100%;
   height: 100%;
-  max-width: 48rem;
-  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Microsoft YaHei', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  cursor: crosshair;
+}
+
+#scene {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* 顶部标题覆盖层 */
+#overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 48px 0 0;
+  text-align: center;
+  pointer-events: none;
+  z-index: 10;
+  animation: fadeIn 2s ease-out;
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: 200;
+  letter-spacing: 0.35em;
+  color: var(--text-primary);
+  text-shadow: 0 0 40px rgba(0, 212, 255, 0.25);
+}
+
+.subtitle {
+  margin-top: 12px;
+  font-size: 0.8rem;
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  color: var(--text-secondary);
+}
+
+/* 左下信息面板 */
+#info-panel {
+  position: fixed;
+  bottom: 32px;
+  left: 32px;
+  z-index: 10;
+  pointer-events: none;
+  animation: fadeIn 3s ease-out;
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.label {
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.value {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--ice-blue);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 右下控制按钮 */
+#controls {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  display: flex;
+  gap: 12px;
+  z-index: 10;
+  animation: fadeIn 3s ease-out;
+}
+
+#controls button {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  background: var(--glass-bg);
+  color: var(--text-secondary);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
   align-items: center;
   justify-content: center;
-  padding-left: var(--spacing-16);
-  padding-right: var(--spacing-16);
-  padding-top: var(--spacing-32);
-  padding-bottom: var(--spacing-32);
 }
 
-/* Content container */
-.content-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--spacing-4);
+#controls button:hover {
+  border-color: rgba(0, 212, 255, 0.4);
+  color: var(--ice-blue);
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.15);
 }
 
-/* Logo image */
-.logo-image {
-  width: 156px;
-  height: 130px;
-  object-fit: contain;
+/* 动画 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-/* Text container */
-.text-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--spacing-2);
-  text-align: center;
-}
-
-/* Heading */
-.heading {
-  max-width: 36rem;
-  font-size: var(--font-size-base);
-  font-weight: 600;
-  line-height: var(--line-height-tight);
-  letter-spacing: var(--letter-spacing-tight);
-  color: var(--foreground);
-}
-
-/* Description text */
-.description {
-  max-width: 42rem;
-  font-size: var(--font-size-sm);
-  line-height: var(--line-height-relaxed);
-  color: var(--muted-foreground);
-}
-
-/* Responsive design */
+/* 响应式 */
 @media (max-width: 640px) {
-  .main-wrapper {
-    padding-left: 1rem;
-    padding-right: 1rem;
-    padding-top: 2rem;
-    padding-bottom: 2rem;
+  .title {
+    font-size: 1.3rem;
+    letter-spacing: 0.2em;
   }
 
-  .logo-image {
-    width: 120px;
-    height: 100px;
+  .subtitle {
+    font-size: 0.7rem;
+  }
+
+  #info-panel {
+    bottom: 20px;
+    left: 20px;
+  }
+
+  #controls {
+    bottom: 20px;
+    right: 20px;
   }
 }
